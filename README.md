@@ -40,47 +40,47 @@ All methods return a `Promise`. Paginated endpoints accept `{ limit?, offset? }`
 
 | Method | Description | Params | Credits |
 |---|---|---|---|
-| `backlinks(domain, opts?)` | Inbound links to a domain | `limit`, `offset`, `sort`, `from_domain`, `link_type` | 2 |
-| `referringDomains(domain, opts?)` | Unique domains linking to target | `limit`, `offset` | 2 |
-| `outboundLinks(domain, opts?)` | Links from a domain to others | `limit` | 2 |
-| `anchorText(domain, opts?)` | Top anchor text breakdown | `limit` | 2 |
+| `backlinks(domain, opts?)` | Inbound links to a domain | `limit`, `offset`, `sort`, `from_domain`, `link_type` | 20 |
+| `referringDomains(domain, opts?)` | Unique domains linking to target | `limit`, `offset` | 20 |
+| `outboundLinks(domain, opts?)` | Links from a domain to others | `limit` | 20 |
+| `anchorText(domain, opts?)` | Top anchor text breakdown | `limit` | 20 |
 | `linkVelocity(domain)` | Link growth over time (stub in v1) | — | 0 |
 | `newLinks(domain)` | Recently gained links (stub in v1) | — | 0 |
 | `lostLinks(domain)` | Recently lost links (stub in v1) | — | 0 |
-| `linkIntersect(domainA, domainB, opts?)` | Domains linking to both targets | `limit` | 5 |
+| `linkIntersect(domainA, domainB, opts?)` | Domains linking to both targets | `limit` | 50 |
 
 ### Domain Intelligence
 
 | Method | Description | Params | Credits |
 |---|---|---|---|
-| `domainAuthority(domain)` | Authority score + RDAP + Tranco rank | — | 1 |
-| `domainRank(domain)` | Popularity rank among crawled domains | — | 2 |
-| `domainOverlap(domains[], opts?)` | Backlink overlap between domains | `limit` | 5 |
-| `similarDomains(domain, opts?)` | Domains with similar backlink profiles | `limit` | 5 |
-| `competitorGap(domain, vs, opts?)` | Backlink sources your competitor has that you don't | `limit` | 5 |
-| `linkAudit(domain)` | Full link quality audit | — | 2 |
-| `siteExplorer(domain, opts?)` | Top pages by backlink count | `limit` | 10 |
+| `domainAuthority(domain)` | Authority score + RDAP + Tranco rank | — | 2 |
+| `domainRank(domain)` | Popularity rank among crawled domains | — | 20 |
+| `domainOverlap(domains[], opts?)` | Backlink overlap between domains | `limit` | 50 |
+| `similarDomains(domain, opts?)` | Domains with similar backlink profiles | `limit` | 50 |
+| `competitorGap(domain, vs, opts?)` | Backlink sources your competitor has that you don't | `limit` | 50 |
+| `linkAudit(domain)` | Full link quality audit | — | 80 |
+| `siteExplorer(domain, opts?)` | Top pages by backlink count | `limit` | 100 |
 
 ### Page / Site
 
 | Method | Description | Params | Credits |
 |---|---|---|---|
-| `pageSeo(url)` | Live on-page audit: title, description, canonical, robots, headings, OG/Twitter, JSON-LD, images, links | — | 3 |
-| `pagePerformance(url, opts?)` | Core Web Vitals via PageSpeed Insights | `strategy` (mobile/desktop) | 3 |
-| `techStack(domain)` | Detected technologies, `Server` and `X-Powered-By` | — | 2 |
-| `sitePlatform(domain)` | The platform the site runs on (WordPress, Wix, Shopify, ...) plus commerce add-ons, from one live fetch | — | 1 |
-| `siteHealth(domain)` | Live check: HTTPS/HSTS, www redirect, security headers, robots.txt | — | 2 |
-| `sitemap(domain)` | Sitemap entries found for a domain (the API also accepts `limit`, default 100, max 1000) | — | 2 (0 if none found) |
-| `crawlHistory(domain)` | Wayback Machine first/last seen and snapshot count | — | 2 |
-| `schemaMarkup(url)` | JSON-LD entities on the page, including `@graph` | — | 2 |
-| `internalLinks(url, opts?)` | Internal link graph for a page | `limit`, `offset` | 2 |
-| `topPages(domain, opts?)` | Top pages by estimated traffic | `limit` | 2 |
+| `pageSeo(url)` | Live on-page audit: title, description, canonical, robots, headings, OG/Twitter, JSON-LD, images, links | — | 30 |
+| `pagePerformance(url, opts?)` | Core Web Vitals via PageSpeed Insights | `strategy` (mobile/desktop) | 30 |
+| `techStack(domain)` | Detected technologies, `Server` and `X-Powered-By` | — | 20 |
+| `sitePlatform(domain)` | The platform the site runs on (WordPress, Wix, Shopify, ...) plus commerce add-ons, from one live fetch | — | 10 |
+| `siteHealth(domain)` | Live check: HTTPS/HSTS, www redirect, security headers, robots.txt | — | 20 |
+| `sitemap(domain)` | Sitemap entries found for a domain (the API also accepts `limit`, default 100, max 1000) | — | 20 (0 if none found) |
+| `crawlHistory(domain)` | Wayback Machine first/last seen and snapshot count | — | 20 |
+| `schemaMarkup(url)` | JSON-LD entities on the page, including `@graph` | — | 20 |
+| `internalLinks(url, opts?)` | Internal link graph for a page | `limit`, `offset` | 0 (v1 stub) |
+| `topPages(domain, opts?)` | Top pages by estimated traffic | `limit` | 20 |
 
 ### Batch
 
 | Method | Description | Credits |
 |---|---|---|
-| `batch(domains[])` | Backlink lookup for up to 50 domains in one request | 2 per domain |
+| `batch(domains[])` | Backlink lookup for up to 50 domains in one request | 20 per domain |
 
 ```ts
 const result = await client.batch(['github.com', 'stripe.com']);

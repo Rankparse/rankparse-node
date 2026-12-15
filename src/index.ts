@@ -351,7 +351,7 @@ export class RankParse {
     return this.request('GET', '/tech-stack', { domain });
   }
 
-  /** What the site runs on (WordPress, Wix, Shopify, ...), from one live page fetch. 1 credit; see `techStack` for the full stack. */
+  /** What the site runs on (WordPress, Wix, Shopify, ...), from one live page fetch. 10 credits; see `techStack` for the full stack. */
   async sitePlatform(domain: string): Promise<ApiResponse<SitePlatformData>> {
     return this.request('GET', '/site-platform', { domain });
   }

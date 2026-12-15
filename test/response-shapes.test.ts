@@ -155,7 +155,7 @@ describe('response shapes match the live API', () => {
         add_ons: [{ name: 'WooCommerce', category: 'ecommerce', confidence: 'definite' }],
         response_time_ms: 310,
       },
-      credits_used: 1,
+      credits_used: 10,
       credits_remaining: 99,
     };
     const fetchMock = respondWith(body);
@@ -167,7 +167,7 @@ describe('response shapes match the live API', () => {
     expect(new URL(url).searchParams.get('domain')).toBe('example.com');
     expect(res.data.platform?.name).toBe('WordPress');
     expect(res.data.add_ons[0]?.name).toBe('WooCommerce');
-    expect(res.credits_used).toBe(1);
+    expect(res.credits_used).toBe(10);
   });
 
   it('sitePlatform() answers platform: null when the page matches none', async () => {
