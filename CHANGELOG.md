@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 - 2026-12-14
+
+- Docs: the README shows the current credit prices. $1 now buys 1,000 credits (it bought 100). Several rows were also out of date and are corrected: `linkAudit` costs 80, `pageSeo` costs 30 and `schemaMarkup` costs 20. No code behaviour changed.
+
 ## 0.3.0 - 2026-11-23
 
 - Added: `sitePlatform(domain)` for `GET /v1/site-platform`. It reads the home page once, live, and returns the single platform the site runs on (WordPress, Wix, Shopify, Squarespace, Webflow and so on), any `other_platforms`, and commerce `add_ons` such as WooCommerce. 1 credit, half the price of `techStack()`. A page that matches no platform returns `platform: null` and is charged; an unreadable site returns a 503 and is not charged. New `SitePlatformData` type.
