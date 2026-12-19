@@ -2,7 +2,7 @@
 
 Official Node.js / TypeScript SDK for the [RankParse](https://rankparse.com) SEO API.
 
-RankParse gives you 25+ SEO signals — backlinks, domain authority, tech stack, page metadata, and more — powered by pre-processed Common Crawl data, served from Cloudflare's edge.
+RankParse gives you 60+ REST endpoints — link graph backlinks, domain authority, tech stack, live page checks, Search Console, rank tracking, Data Wallet, and more — served from Cloudflare's edge.
 
 ## Install
 
@@ -18,7 +18,7 @@ import { RankParse } from 'rankparse';
 const client = new RankParse({ apiKey: 'rp_your_key_here' });
 
 const result = await client.domainAuthority('example.com');
-console.log(result.data.authority_score);  // e.g. 72
+console.log(result.data.score);            // e.g. 72 (API returns data.score)
 console.log(result.credits_remaining);     // credits left after this call
 ```
 
@@ -59,7 +59,7 @@ All methods return a `Promise`. Paginated endpoints accept `{ limit?, offset? }`
 | `similarDomains(domain, opts?)` | Domains with similar backlink profiles | `limit` | 50 |
 | `competitorGap(domain, vs, opts?)` | Backlink sources your competitor has that you don't | `limit` | 50 |
 | `linkAudit(domain)` | Full link quality audit | — | 80 |
-| `siteExplorer(domain, opts?)` | Top pages by backlink count | `limit` | 100 |
+| `siteExplorer(domain, opts?)` | Top pages, backlinks, authority & anchor overview | `limit` | 100 |
 
 ### Page / Site
 
